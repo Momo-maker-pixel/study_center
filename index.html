@@ -36,7 +36,7 @@
   --bg-soft:#F0F4FA;
   --bg-page:#F7F9FD;
   /* 被外层页面 iframe 嵌入时，顶部额外留出的白边高度（外层已有间距，这里只补一点点），不嵌入时改为 0 */
-  --embed-top:12px;
+  --embed-top:0px;
   --free:#00A76F;
   --free-bg:#E2F8EF;
   --price:#FF7A1A;
@@ -1248,6 +1248,15 @@ a.hh-chip:focus-visible{outline:2px solid rgba(156,196,255,.85);outline-offset:6
 /* 通用：已结束/不可报名按钮 */
 .btn.is-closed,.btn.is-closed:hover{background:#EEEEE5;color:#8A93A0;border-color:#E4E4DA;cursor:not-allowed;transform:none;box-shadow:none;filter:none}
 </style>
+<style>
+/* 独立部署：无顶部导航，去掉 iframe 顶部留白并收紧首屏/锚点留白 */
+:root{--embed-top:0px}
+section{scroll-margin-top:16px}
+.kv:not(.kv--center){padding-top:0}
+.kv-inner{padding:72px 0 96px}
+@media (max-width:1024px){.kv-inner{padding:64px 0 72px}}
+@media (max-width:820px){.kv-inner{padding:48px 0 44px}}
+</style>
 </head>
 <body>
 
@@ -1262,20 +1271,6 @@ a.hh-chip:focus-visible{outline:2px solid rgba(156,196,255,.85);outline-offset:6
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M4.5 16l-1.7-8.4 5.6 3.7L12 5l3.6 6.3 5.6-3.7L19.5 16z"/></symbol>
 </svg>
-
-<!-- ① 顶部导航（Coframe 式：浮动圆角胶囊栏，沿用学习广场导航条；独立页默认高亮「线上训练营」） -->
-<header class="site-head">
-  <div class="head-inner">
-    <nav class="head-nav" id="mainNav" aria-label="主导航">
-      <a href="#/" data-view="home">首页</a>
-      <a href="#/courses" data-view="courses">在线课堂</a>
-      <a href="#/camp" data-view="camp" class="active" aria-current="page">线上训练营</a>
-      <a href="#/offline" data-view="offline">线下实战营</a>
-      <a href="#/enterprise" data-view="enterprise">企业培训服务</a>
-    </nav>
-  </div>
-  <div class="search-pop" id="searchPop" role="listbox" aria-label="搜索结果"></div>
-</header>
 
 <main>
 <!-- 视图④：线上训练营 -->

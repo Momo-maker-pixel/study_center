@@ -1248,11 +1248,6 @@ a.hh-chip:focus-visible{outline:2px solid rgba(156,196,255,.85);outline-offset:6
 /* 通用：已结束/不可报名按钮 */
 .btn.is-closed,.btn.is-closed:hover{background:#EEEEE5;color:#8A93A0;border-color:#E4E4DA;cursor:not-allowed;transform:none;box-shadow:none;filter:none}
 </style>
-<style>
-/* 独立部署（非 iframe 嵌入）微调：顶部留白归零 + 顶部导航报名按钮 */
-.head-nav a.nav-join{background:var(--primary);color:#fff;font-weight:600}
-.head-nav a.nav-join:hover{background:var(--primary-deep);color:#fff}
-</style>
 </head>
 <body>
 
@@ -1268,19 +1263,18 @@ a.hh-chip:focus-visible{outline:2px solid rgba(156,196,255,.85);outline-offset:6
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M4.5 16l-1.7-8.4 5.6 3.7L12 5l3.6 6.3 5.6-3.7L19.5 16z"/></symbol>
 </svg>
 
-<!-- 顶部胶囊导航（页内锚点，滚动跟随高亮） -->
+<!-- ① 顶部导航（Coframe 式：浮动圆角胶囊栏，沿用学习广场导航条；独立页默认高亮「线上训练营」） -->
 <header class="site-head">
   <div class="head-inner">
-    <nav class="head-nav" id="mainNav" aria-label="页内导航">
-      <a href="#camp-cards" data-spy="camp-cards">三个训练营</a>
-      <a href="#camp-outline" data-spy="camp-outline">课程大纲</a>
-      <a href="#camp-process" data-spy="camp-process">参与流程</a>
-      <a href="#camp-tutors" data-spy="camp-tutors">讲师介绍</a>
-      <a href="#camp-rewards" data-spy="camp-rewards">激励认证</a>
-      <a href="#camp-faq" data-spy="camp-faq">常见问题</a>
-      <a class="nav-join" href="https://ch6egz.aliwork.com/o/baoming1221" target="_blank" rel="noopener">立即报名</a>
+    <nav class="head-nav" id="mainNav" aria-label="主导航">
+      <a href="#/" data-view="home">首页</a>
+      <a href="#/courses" data-view="courses">在线课堂</a>
+      <a href="#/camp" data-view="camp" class="active" aria-current="page">线上训练营</a>
+      <a href="#/offline" data-view="offline">线下实战营</a>
+      <a href="#/enterprise" data-view="enterprise">企业培训服务</a>
     </nav>
   </div>
+  <div class="search-pop" id="searchPop" role="listbox" aria-label="搜索结果"></div>
 </header>
 
 <main>
@@ -1940,28 +1934,11 @@ var CAMPS = [
     fabTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
 
-  /* ---------- 顶部胶囊导航：滚动跟随高亮 ---------- */
-  var navLinks = $$('#mainNav a[data-spy]');
-  var navSections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('data-spy')); }).filter(Boolean);
-  function syncNav() {
-    if (!navSections.length) return;
-    var cur = navSections[0];
-    navSections.forEach(function (s) {
-      if (s.getBoundingClientRect().top <= 140) cur = s;
-    });
-    navLinks.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('data-spy') === cur.id);
-    });
-  }
-  window.addEventListener('scroll', syncNav, { passive: true });
-  window.addEventListener('resize', syncNav);
-
   /* ---------- 初始化 ---------- */
   renderFaqList(CONFIG.campFaqs, 'campFaqList');
   renderCampCards();
   renderCampOutline();
   observeReveals();
-  syncNav();
   if ($('#year')) $('#year').textContent = new Date().getFullYear();
 })();
 </script>
